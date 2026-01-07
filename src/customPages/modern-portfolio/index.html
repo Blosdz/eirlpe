@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{companyName}}</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'primary': '{{primaryColor}}',
+                        'secondary': '{{secondaryColor}}',
+                    },
+                    fontFamily: {
+                        'custom': ['{{fontFamily}}'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: {{fontFamily}};
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+        .float-animation {
+            animation: float 3s ease-in-out infinite;
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-gray-50 to-gray-100 text-gray-900 font-custom">
+
+    <!-- Header -->
+    <header class="bg-white bg-opacity-90 backdrop-blur-lg shadow-sm sticky top-0 z-50">
+        <nav class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <div class="flex items-center gap-3">
+                {{#if logoUrl}}
+                <img src="{{logoUrl}}" alt="{{companyName}}" class="h-10 w-auto">
+                {{else}}
+                <div class="text-2xl font-bold bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent">
+                    {{companyName}}
+                </div>
+                {{/if}}
+            </div>
+            <div class="hidden md:flex gap-6 items-center">
+                {{#if sections.aboutUs.enabled}}
+                <a href="#about" class="text-gray-700 hover:text-primary transition font-medium">Acerca</a>
+                {{/if}}
+                {{#if sections.ourWork.enabled}}
+                <a href="#work" class="text-gray-700 hover:text-primary transition font-medium">Portfolio</a>
+                {{/if}}
+                {{#if sections.contactUs.enabled}}
+                <a href="#contact" class="text-gray-700 hover:text-primary transition font-medium">Contacto</a>
+                {{/if}}
+            </div>
+        </nav>
+    </header>
+
+    {{#if sections.jumbotron.enabled}}
+    <!-- Hero Section -->
+    <section class="min-h-screen flex items-center relative overflow-hidden"
+             style="background: linear-gradient(135deg, {{primaryColor}}22, {{secondaryColor}}22);">
+        <div class="absolute inset-0 opacity-10">
+            <div class="absolute top-20 left-20 w-72 h-72 bg-primary rounded-full blur-3xl float-animation"></div>
+            <div class="absolute bottom-20 right-20 w-96 h-96 bg-secondary rounded-full blur-3xl float-animation" style="animation-delay: 1s;"></div>
+        </div>
+
+        <div class="container mx-auto px-6 z-10">
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div class="space-y-6">
+                    <div class="inline-block px-4 py-2 bg-primary bg-opacity-10 rounded-full text-primary font-semibold">
+                        ¡Bienvenido!
+                    </div>
+                    <h1 class="text-5xl md:text-7xl font-bold leading-tight">
+                        {{sections.jumbotron.title}}
+                    </h1>
+                    <p class="text-xl text-gray-600">
+                        {{sections.jumbotron.subtitle}}
+                    </p>
+                    {{#if sections.jumbotron.ctaButton}}
+                    <div class="flex gap-4">
+                        <a href="{{sections.jumbotron.ctaButton.link}}"
+                           class="inline-block bg-primary text-white font-bold py-4 px-8 rounded-full hover:shadow-2xl hover:-translate-y-1 transition transform">
+                            {{sections.jumbotron.ctaButton.text}}
+                        </a>
+                        <a href="#contact"
+                           class="inline-block border-2 border-primary text-primary font-bold py-4 px-8 rounded-full hover:bg-primary hover:text-white transition">
+                            Contactar
+                        </a>
+                    </div>
+                    {{/if}}
+                </div>
+                <div class="relative">
+                    {{#if sections.jumbotron.backgroundImage}}
+                    <img src="{{sections.jumbotron.backgroundImage}}" alt="Hero"
+                         class="rounded-3xl shadow-2xl transform hover:scale-105 transition duration-500">
+                    {{else}}
+                    <div class="w-full h-96 rounded-3xl shadow-2xl flex items-center justify-center"
+                         style="background: linear-gradient(135deg, {{primaryColor}}, {{secondaryColor}});">
+                        <div class="text-white text-center">
+                            <div class="text-6xl mb-4">🎨</div>
+                            <p class="text-2xl font-bold">{{companyName}}</p>
+                        </div>
+                    </div>
+                    {{/if}}
+                </div>
+            </div>
+        </div>
+    </section>
+    {{/if}}
+
+    {{#if sections.aboutUs.enabled}}
+    <!-- About Section -->
+    <section id="about" class="py-24 bg-white">
+        <div class="container mx-auto px-6">
+            <div class="max-w-4xl mx-auto text-center">
+                <h2 class="text-4xl md:text-6xl font-bold mb-8">
+                    <span class="bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent">
+                        {{sections.aboutUs.title}}
+                    </span>
+                </h2>
+                <p class="text-xl text-gray-600 leading-relaxed mb-12">
+                    {{sections.aboutUs.description}}
+                </p>
+
+                {{#if sections.aboutUs.highlights}}
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+                    {{#each sections.aboutUs.highlights}}
+                    <div class="bg-gradient-to-br from-primary to-secondary p-6 rounded-2xl text-white shadow-lg hover:shadow-2xl transition transform hover:-translate-y-2">
+                        <div class="text-3xl mb-2">✨</div>
+                        <p class="font-semibold">{{this}}</p>
+                    </div>
+                    {{/each}}
+                </div>
+                {{/if}}
+            </div>
+        </div>
+    </section>
+    {{/if}}
+
+    {{#if sections.ourWork.enabled}}
+    <!-- Portfolio Section -->
+    <section id="work" class="py-24 bg-gray-50">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl md:text-6xl font-bold mb-4">
+                    <span class="bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent">
+                        {{sections.ourWork.title}}
+                    </span>
+                </h2>
+                <p class="text-xl text-gray-600 max-w-2xl mx-auto">
+                    {{sections.ourWork.description}}
+                </p>
+            </div>
+
+            {{#if sections.ourWork.items.length}}
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                {{#each sections.ourWork.items}}
+                <div class="group relative bg-white rounded-3xl overflow-hidden shadow-lg hover:shadow-2xl transition-all transform hover:-translate-y-2">
+                    <div class="aspect-video overflow-hidden">
+                        <img src="{{this.image}}" alt="{{this.title}}"
+                             class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-2xl font-bold mb-2 text-gray-900">{{this.title}}</h3>
+                        <p class="text-gray-600 mb-4">{{this.description}}</p>
+                        <div class="flex items-center gap-2 text-primary font-semibold">
+                            <span>Ver proyecto</span>
+                            <svg class="w-5 h-5 group-hover:translate-x-2 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+                {{/each}}
+            </div>
+            {{else}}
+            <div class="text-center py-20">
+                <div class="text-6xl mb-4">🚀</div>
+                <p class="text-gray-500 text-xl">Proyectos increíbles en camino...</p>
+            </div>
+            {{/if}}
+        </div>
+    </section>
+    {{/if}}
+
+    {{#if sections.contactUs.enabled}}
+    <!-- Contact Section -->
+    <section id="contact" class="py-24 bg-white">
+        <div class="container mx-auto px-6">
+            <div class="max-w-5xl mx-auto">
+                <div class="text-center mb-16">
+                    <h2 class="text-4xl md:text-6xl font-bold mb-4">
+                        <span class="bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent">
+                            {{sections.contactUs.title}}
+                        </span>
+                    </h2>
+                    <p class="text-xl text-gray-600">
+                        {{sections.contactUs.description}}
+                    </p>
+                </div>
+
+                <div class="grid md:grid-cols-2 gap-12">
+                    <!-- Contact Info Cards -->
+                    <div class="space-y-6">
+                        {{#if sections.contactUs.email}}
+                        <div class="bg-gradient-to-br from-primary to-secondary p-6 rounded-2xl text-white shadow-lg">
+                            <div class="flex items-center gap-4">
+                                <div class="w-12 h-12 bg-white bg-opacity-20 rounded-full flex items-center justify-center">
+                                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <p class="text-sm opacity-80">Email</p>
+                                    <a href="mailto:{{sections.contactUs.email}}" class="text-lg font-semibold hover:underline">
+                                        {{sections.contactUs.email}}
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                        {{/if}}
+
+                        {{#if sections.contactUs.phone}}
+                        <div class="bg-gradient-to-br from-secondary to-primary p-6 rounded-2xl text-white shadow-lg">
+                            <div class="flex items-center gap-4">
+                                <div class="w-12 h-12 bg-white bg-opacity-20 rounded-full flex items-center justify-center">
+                                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <p class="text-sm opacity-80">Teléfono</p>
+                                    <a href="tel:{{sections.contactUs.phone}}" class="text-lg font-semibold hover:underline">
+                                        {{sections.contactUs.phone}}
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                        {{/if}}
+
+                        {{#if sections.contactUs.socialMedia}}
+                        <div class="bg-gray-100 p-6 rounded-2xl">
+                            <h3 class="text-xl font-bold mb-4 text-gray-900">Sígueme en redes</h3>
+                            <div class="flex gap-4">
+                                {{#if sections.contactUs.socialMedia.instagram}}
+                                <a href="{{sections.contactUs.socialMedia.instagram}}" target="_blank"
+                                   class="w-12 h-12 bg-gradient-to-br from-primary to-secondary rounded-full flex items-center justify-center text-white hover:shadow-lg transition transform hover:scale-110">
+                                    <span class="text-xl font-bold">ig</span>
+                                </a>
+                                {{/if}}
+                                {{#if sections.contactUs.socialMedia.linkedin}}
+                                <a href="{{sections.contactUs.socialMedia.linkedin}}" target="_blank"
+                                   class="w-12 h-12 bg-gradient-to-br from-primary to-secondary rounded-full flex items-center justify-center text-white hover:shadow-lg transition transform hover:scale-110">
+                                    <span class="text-xl font-bold">in</span>
+                                </a>
+                                {{/if}}
+                                {{#if sections.contactUs.socialMedia.twitter}}
+                                <a href="{{sections.contactUs.socialMedia.twitter}}" target="_blank"
+                                   class="w-12 h-12 bg-gradient-to-br from-primary to-secondary rounded-full flex items-center justify-center text-white hover:shadow-lg transition transform hover:scale-110">
+                                    <span class="text-xl font-bold">tw</span>
+                                </a>
+                                {{/if}}
+                            </div>
+                        </div>
+                        {{/if}}
+                    </div>
+
+                    {{#if sections.contactUs.showForm}}
+                    <!-- Contact Form -->
+                    <div class="bg-gray-50 rounded-2xl p-8">
+                        <h3 class="text-2xl font-bold mb-6 text-gray-900">Enviar mensaje</h3>
+                        <form id="contactForm" class="space-y-4">
+                            <div>
+                                <input type="text" required placeholder="Tu nombre"
+                                       class="w-full px-4 py-4 border-0 rounded-xl bg-white focus:outline-none focus:ring-2 focus:ring-primary transition">
+                            </div>
+                            <div>
+                                <input type="email" required placeholder="Tu email"
+                                       class="w-full px-4 py-4 border-0 rounded-xl bg-white focus:outline-none focus:ring-2 focus:ring-primary transition">
+                            </div>
+                            <div>
+                                <textarea rows="4" required placeholder="Tu mensaje"
+                                          class="w-full px-4 py-4 border-0 rounded-xl bg-white focus:outline-none focus:ring-2 focus:ring-primary transition"></textarea>
+                            </div>
+                            <button type="submit"
+                                    class="w-full bg-gradient-to-r from-primary to-secondary text-white font-bold py-4 rounded-xl hover:shadow-2xl transition transform hover:-translate-y-1">
+                                Enviar Mensaje
+                            </button>
+                        </form>
+                    </div>
+                    {{/if}}
+                </div>
+            </div>
+        </div>
+    </section>
+    {{/if}}
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-12">
+        <div class="container mx-auto px-6">
+            <div class="text-center">
+                <div class="text-3xl font-bold mb-4 bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent">
+                    {{companyName}}
+                </div>
+                <p class="text-gray-400 mb-6">{{sections.aboutUs.description}}</p>
+                <div class="flex justify-center gap-6 mb-8">
+                    <a href="#about" class="text-gray-400 hover:text-white transition">Acerca</a>
+                    <a href="#work" class="text-gray-400 hover:text-white transition">Portfolio</a>
+                    <a href="#contact" class="text-gray-400 hover:text-white transition">Contacto</a>
+                </div>
+                <div class="border-t border-gray-800 pt-8">
+                    <p class="text-gray-500">&copy; 2025 {{companyName}}. Diseñado con pasión.</p>
+                    <p class="mt-2 text-sm text-gray-600">Powered by <a href="https://eirl.pe" class="text-primary hover:underline">EIRL.PE</a></p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Contact form
+        document.getElementById('contactForm')?.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            alert('¡Gracias por tu mensaje! Te responderé pronto.');
+            e.target.reset();
+        });
+
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,5 @@
+import { createMigration } from 'typeorm-migration-generator';
+
+// This folder is for database migrations
+// To create a new migration, run:
+// npm run typeorm migration:generate src/database/migrations/NameOfMigration

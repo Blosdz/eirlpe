@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{companyName}} - Tienda Online</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'primary': '{{primaryColor}}',
+                        'secondary': '{{secondaryColor}}',
+                    },
+                    fontFamily: {
+                        'custom': ['{{fontFamily}}'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: {{fontFamily}};
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-900 font-custom">
+
+    <!-- Header -->
+    <header class="bg-white shadow-md sticky top-0 z-50">
+        <div class="container mx-auto px-6">
+            <!-- Top bar -->
+            <div class="border-b border-gray-200 py-2">
+                <div class="flex justify-between items-center text-sm">
+                    <div class="text-gray-600">
+                        📞 {{sections.contactUs.phone}} | ✉️ {{sections.contactUs.email}}
+                    </div>
+                    <div class="text-primary font-semibold">
+                        🚚 Envío gratis en compras mayores a S/100
+                    </div>
+                </div>
+            </div>
+
+            <!-- Main nav -->
+            <nav class="py-4 flex justify-between items-center">
+                <div class="flex items-center gap-3">
+                    {{#if logoUrl}}
+                    <img src="{{logoUrl}}" alt="{{companyName}}" class="h-12 w-auto">
+                    {{else}}
+                    <div class="text-2xl font-bold text-primary">{{companyName}}</div>
+                    {{/if}}
+                </div>
+                <div class="hidden md:flex gap-8 items-center">
+                    <a href="#" class="text-gray-700 hover:text-primary transition font-medium">Inicio</a>
+                    {{#if sections.ourWork.enabled}}
+                    <a href="#products" class="text-gray-700 hover:text-primary transition font-medium">Productos</a>
+                    {{/if}}
+                    {{#if sections.aboutUs.enabled}}
+                    <a href="#about" class="text-gray-700 hover:text-primary transition font-medium">Nosotros</a>
+                    {{/if}}
+                    {{#if sections.contactUs.enabled}}
+                    <a href="#contact" class="text-gray-700 hover:text-primary transition font-medium">Contacto</a>
+                    {{/if}}
+                    <button class="relative">
+                        <svg class="w-6 h-6 text-gray-700 hover:text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"/>
+                        </svg>
+                        <span class="absolute -top-2 -right-2 bg-primary text-white text-xs rounded-full w-5 h-5 flex items-center justify-center">0</span>
+                    </button>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    {{#if sections.jumbotron.enabled}}
+    <!-- Hero Banner -->
+    <section class="relative h-96 md:h-[500px] bg-cover bg-center"
+             style="background-image: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)), url('{{sections.jumbotron.backgroundImage}}');">
+        <div class="container mx-auto px-6 h-full flex items-center">
+            <div class="text-white max-w-2xl">
+                <h1 class="text-5xl md:text-6xl font-bold mb-4">{{sections.jumbotron.title}}</h1>
+                <p class="text-xl md:text-2xl mb-8">{{sections.jumbotron.subtitle}}</p>
+                {{#if sections.jumbotron.ctaButton}}
+                <a href="{{sections.jumbotron.ctaButton.link}}"
+                   class="inline-block bg-primary text-white font-bold py-4 px-8 rounded-lg text-lg hover:bg-opacity-90 transition transform hover:scale-105 shadow-lg">
+                    {{sections.jumbotron.ctaButton.text}}
+                </a>
+                {{/if}}
+            </div>
+        </div>
+    </section>
+    {{/if}}
+
+    <!-- Features Bar -->
+    <section class="bg-white py-8 shadow-sm">
+        <div class="container mx-auto px-6">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+                {{#each sections.aboutUs.highlights}}
+                <div class="flex items-center gap-3">
+                    <div class="w-12 h-12 bg-primary bg-opacity-10 rounded-full flex items-center justify-center flex-shrink-0">
+                        <svg class="w-6 h-6 text-primary" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <p class="font-semibold text-gray-900">{{this}}</p>
+                    </div>
+                </div>
+                {{/each}}
+            </div>
+        </div>
+    </section>
+
+    {{#if sections.ourWork.enabled}}
+    <!-- Products Section -->
+    <section id="products" class="py-20">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-12">
+                <h2 class="text-4xl md:text-5xl font-bold text-gray-900 mb-4">
+                    {{sections.ourWork.title}}
+                </h2>
+                <p class="text-lg text-gray-600 max-w-2xl mx-auto">
+                    {{sections.ourWork.description}}
+                </p>
+            </div>
+
+            {{#if sections.ourWork.items.length}}
+            <div class="grid md:grid-cols-3 lg:grid-cols-4 gap-6">
+                {{#each sections.ourWork.items}}
+                <div class="bg-white rounded-xl overflow-hidden shadow-md hover:shadow-2xl transition-all transform hover:-translate-y-1 group">
+                    <div class="relative overflow-hidden aspect-square">
+                        <img src="{{this.image}}" alt="{{this.title}}"
+                             class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300">
+                        <div class="absolute top-3 right-3 bg-primary text-white px-3 py-1 rounded-full text-sm font-bold">
+                            Nuevo
+                        </div>
+                    </div>
+                    <div class="p-4">
+                        <h3 class="text-lg font-bold text-gray-900 mb-1">{{this.title}}</h3>
+                        <p class="text-gray-600 text-sm mb-3">{{this.description}}</p>
+                        <div class="flex items-center justify-between">
+                            <span class="text-2xl font-bold text-primary">S/ 99.00</span>
+                            <button class="bg-primary text-white px-4 py-2 rounded-lg hover:bg-opacity-90 transition font-semibold">
+                                Agregar
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                {{/each}}
+            </div>
+            {{else}}
+            <div class="text-center py-20">
+                <div class="text-6xl mb-4">🛍️</div>
+                <p class="text-gray-500 text-xl">Pronto agregaremos productos increíbles</p>
+                <p class="text-gray-400 mt-2">¡Vuelve pronto!</p>
+            </div>
+            {{/if}}
+        </div>
+    </section>
+    {{/if}}
+
+    {{#if sections.aboutUs.enabled}}
+    <!-- About Section -->
+    <section id="about" class="py-20 bg-white">
+        <div class="container mx-auto px-6">
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div>
+                    {{#if sections.aboutUs.image}}
+                    <img src="{{sections.aboutUs.image}}" alt="{{sections.aboutUs.title}}"
+                         class="rounded-2xl shadow-xl">
+                    {{else}}
+                    <div class="rounded-2xl shadow-xl h-96 flex items-center justify-center"
+                         style="background: linear-gradient(135deg, {{primaryColor}}, {{secondaryColor}});">
+                        <div class="text-white text-center">
+                            <div class="text-6xl mb-4">🏪</div>
+                            <p class="text-2xl font-bold">{{companyName}}</p>
+                        </div>
+                    </div>
+                    {{/if}}
+                </div>
+                <div>
+                    <h2 class="text-4xl md:text-5xl font-bold text-gray-900 mb-6">
+                        {{sections.aboutUs.title}}
+                    </h2>
+                    <p class="text-lg text-gray-700 leading-relaxed mb-6">
+                        {{sections.aboutUs.description}}
+                    </p>
+                    <div class="bg-primary bg-opacity-10 border-l-4 border-primary p-6 rounded">
+                        <p class="text-gray-800 font-semibold">
+                            "Nuestra misión es ofrecerte los mejores productos con la mejor atención al cliente."
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    {{/if}}
+
+    <!-- Newsletter -->
+    <section class="py-16" style="background: linear-gradient(135deg, {{primaryColor}}, {{secondaryColor}});">
+        <div class="container mx-auto px-6">
+            <div class="max-w-3xl mx-auto text-center text-white">
+                <h3 class="text-3xl md:text-4xl font-bold mb-4">
+                    Suscríbete a nuestro Newsletter
+                </h3>
+                <p class="text-lg mb-8 opacity-90">
+                    Recibe ofertas exclusivas y novedades directamente en tu correo
+                </p>
+                <form class="flex gap-3 max-w-md mx-auto">
+                    <input type="email" placeholder="Tu email"
+                           class="flex-1 px-6 py-4 rounded-lg focus:outline-none focus:ring-2 focus:ring-white">
+                    <button type="submit"
+                            class="bg-white text-primary font-bold px-8 py-4 rounded-lg hover:shadow-xl transition">
+                        Suscribir
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    {{#if sections.contactUs.enabled}}
+    <!-- Contact Section -->
+    <section id="contact" class="py-20 bg-gray-50">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-12">
+                <h2 class="text-4xl md:text-5xl font-bold text-gray-900 mb-4">
+                    {{sections.contactUs.title}}
+                </h2>
+                <p class="text-lg text-gray-600">
+                    {{sections.contactUs.description}}
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8 max-w-5xl mx-auto">
+                {{#if sections.contactUs.phone}}
+                <div class="bg-white p-8 rounded-xl shadow-lg text-center hover:shadow-2xl transition">
+                    <div class="w-16 h-16 bg-primary bg-opacity-10 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <svg class="w-8 h-8 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-2">Llámanos</h3>
+                    <a href="tel:{{sections.contactUs.phone}}" class="text-primary font-semibold hover:underline">
+                        {{sections.contactUs.phone}}
+                    </a>
+                </div>
+                {{/if}}
+
+                {{#if sections.contactUs.email}}
+                <div class="bg-white p-8 rounded-xl shadow-lg text-center hover:shadow-2xl transition">
+                    <div class="w-16 h-16 bg-primary bg-opacity-10 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <svg class="w-8 h-8 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-2">Escríbenos</h3>
+                    <a href="mailto:{{sections.contactUs.email}}" class="text-primary font-semibold hover:underline">
+                        {{sections.contactUs.email}}
+                    </a>
+                </div>
+                {{/if}}
+
+                {{#if sections.contactUs.address}}
+                <div class="bg-white p-8 rounded-xl shadow-lg text-center hover:shadow-2xl transition">
+                    <div class="w-16 h-16 bg-primary bg-opacity-10 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <svg class="w-8 h-8 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-2">Visítanos</h3>
+                    <p class="text-gray-600">{{sections.contactUs.address}}</p>
+                </div>
+                {{/if}}
+            </div>
+
+            {{#if sections.contactUs.socialMedia}}
+            <div class="mt-12 text-center">
+                <h3 class="text-xl font-bold text-gray-900 mb-6">Síguenos en redes sociales</h3>
+                <div class="flex justify-center gap-4">
+                    {{#if sections.contactUs.socialMedia.facebook}}
+                    <a href="{{sections.contactUs.socialMedia.facebook}}" target="_blank"
+                       class="w-12 h-12 bg-primary text-white rounded-full flex items-center justify-center hover:bg-opacity-80 transition transform hover:scale-110">
+                        <span class="text-xl font-bold">f</span>
+                    </a>
+                    {{/if}}
+                    {{#if sections.contactUs.socialMedia.instagram}}
+                    <a href="{{sections.contactUs.socialMedia.instagram}}" target="_blank"
+                       class="w-12 h-12 bg-primary text-white rounded-full flex items-center justify-center hover:bg-opacity-80 transition transform hover:scale-110">
+                        <span class="text-xl font-bold">ig</span>
+                    </a>
+                    {{/if}}
+                    {{#if sections.contactUs.socialMedia.whatsapp}}
+                    <a href="{{sections.contactUs.socialMedia.whatsapp}}" target="_blank"
+                       class="w-12 h-12 bg-primary text-white rounded-full flex items-center justify-center hover:bg-opacity-80 transition transform hover:scale-110">
+                        <span class="text-xl font-bold">wa</span>
+                    </a>
+                    {{/if}}
+                </div>
+            </div>
+            {{/if}}
+        </div>
+    </section>
+    {{/if}}
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-12">
+        <div class="container mx-auto px-6">
+            <div class="grid md:grid-cols-4 gap-8 mb-8">
+                <div>
+                    <div class="text-2xl font-bold text-primary mb-4">{{companyName}}</div>
+                    <p class="text-gray-400">Tu tienda online de confianza</p>
+                </div>
+                <div>
+                    <h4 class="font-bold text-lg mb-4">Tienda</h4>
+                    <ul class="text-gray-400 space-y-2">
+                        <li><a href="#products" class="hover:text-white transition">Productos</a></li>
+                        <li><a href="#" class="hover:text-white transition">Ofertas</a></li>
+                        <li><a href="#" class="hover:text-white transition">Novedades</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-bold text-lg mb-4">Información</h4>
+                    <ul class="text-gray-400 space-y-2">
+                        <li><a href="#about" class="hover:text-white transition">Nosotros</a></li>
+                        <li><a href="#" class="hover:text-white transition">Envíos</a></li>
+                        <li><a href="#" class="hover:text-white transition">Devoluciones</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-bold text-lg mb-4">Legal</h4>
+                    <ul class="text-gray-400 space-y-2">
+                        <li><a href="#" class="hover:text-white transition">Términos</a></li>
+                        <li><a href="#" class="hover:text-white transition">Privacidad</a></li>
+                        <li><a href="#contact" class="hover:text-white transition">Contacto</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-gray-800 pt-8 text-center text-gray-400">
+                <p>&copy; 2025 {{companyName}}. Todos los derechos reservados.</p>
+                <p class="mt-2 text-sm">Powered by <a href="https://eirl.pe" class="text-primary hover:underline">EIRL.PE</a></p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
