@@ -1,4 +1,5 @@
 import { Injectable, BadRequestException, UnauthorizedException } from '@nestjs/common';
+import { JwtService } from '@nestjs/jwt';
 import { DataSource } from 'typeorm';
 import { CreateUserDto } from './dto/create-user.dto';
 import { HostnamesService } from '../hostnames/hostnames.service';
@@ -9,6 +10,7 @@ export class AuthService {
   constructor(
     private dataSource: DataSource,
     private hostnamesService: HostnamesService,
+    private jwtService: JwtService,
   ) {}
 
   async register(createUserDto: CreateUserDto) {
@@ -82,9 +84,14 @@ export class AuthService {
         ],
       );
 
+      // Generar token JWT
+      const payload = { sub: userId, email: email };
+      const access_token = this.jwtService.sign(payload);
+
       return {
         success: true,
         message: 'Usuario registrado correctamente',
+        access_token,
         user: {
           id: userId,
           email: email,
@@ -136,8 +143,13 @@ export class AuthService {
 
       const userProfile = profileResult.length > 0 ? profileResult[0] : null;
 
+      // Generar token JWT
+      const payload = { sub: user.id, email: user.email };
+      const access_token = this.jwtService.sign(payload);
+
       return {
         success: true,
+        access_token,
         user: {
           id: user.id,
           email: user.email,

@@ -1,5 +1,6 @@
-import { Controller, Get, Post, Body, Param, Patch, Delete } from '@nestjs/common';
+import { Controller, Get, Post, Body, Param, Patch, Delete, UseGuards } from '@nestjs/common';
 import { HostnamesService } from './hostnames.service';
+import { JwtAuthGuard } from '../auth/guards/jwt-auth.guard';
 
 @Controller('hostnames')
 export class HostnamesController {
@@ -27,6 +28,7 @@ export class HostnamesController {
    * Register hostname with user association (for multi-tenant)
    * POST /hostnames/register-with-user
    */
+  @UseGuards(JwtAuthGuard)
   @Post('register-with-user')
   async registerWithUser(@Body() body: { hostname: string; userId: number }) {
     return this.hostnamesService.registerWithUser(body.hostname, body.userId);
@@ -36,6 +38,7 @@ export class HostnamesController {
    * Get all hostnames
    * GET /hostnames
    */
+  @UseGuards(JwtAuthGuard)
   @Get()
   async findAll() {
     return this.hostnamesService.findAll();
@@ -45,6 +48,7 @@ export class HostnamesController {
    * Get hostname by ID
    * GET /hostnames/:id
    */
+  @UseGuards(JwtAuthGuard)
   @Get(':id')
   async findById(@Param('id') id: number) {
     return this.hostnamesService.findById(id);
@@ -54,6 +58,7 @@ export class HostnamesController {
    * Update hostname
    * PATCH /hostnames/:id
    */
+  @UseGuards(JwtAuthGuard)
   @Patch(':id')
   async update(@Param('id') id: number, @Body() body: { hostname: string }) {
     return this.hostnamesService.update(id, body.hostname);
@@ -63,6 +68,7 @@ export class HostnamesController {
    * Delete hostname
    * DELETE /hostnames/:id
    */
+  @UseGuards(JwtAuthGuard)
   @Delete(':id')
   async delete(@Param('id') id: number) {
     await this.hostnamesService.delete(id);

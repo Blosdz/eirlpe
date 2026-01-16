@@ -1,5 +1,6 @@
-import { Controller, Post, Get, Body, BadRequestException } from '@nestjs/common';
+import { Controller, Post, Get, Body, BadRequestException, UseGuards } from '@nestjs/common';
 import { PaymentsService } from './payments.service';
+import { JwtAuthGuard } from '../auth/guards/jwt-auth.guard';
 
 @Controller('payments')
 export class PaymentsController {
@@ -18,6 +19,7 @@ export class PaymentsController {
    * Process payment with Culqi token
    * POST /payments/process
    */
+  @UseGuards(JwtAuthGuard)
   @Post('process')
   async processPayment(
     @Body()

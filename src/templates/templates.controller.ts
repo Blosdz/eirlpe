@@ -1,6 +1,7 @@
-import { Controller, Get, Post, Body, Param, Res, HttpStatus } from '@nestjs/common';
-import { Response } from 'express';
+import { Controller, Get, Post, Body, Param, Res, HttpStatus, UseGuards } from '@nestjs/common';
+import type { Response } from 'express';
 import { TemplatesService } from './templates.service';
+import { JwtAuthGuard } from '../auth/guards/jwt-auth.guard';
 
 @Controller('templates')
 export class TemplatesController {
@@ -26,6 +27,7 @@ export class TemplatesController {
   /**
    * Get template details by ID
    */
+  @UseGuards(JwtAuthGuard)
   @Get(':id')
   async getTemplateById(@Param('id') id: number) {
     const template = await this.templatesService.findById(id);
@@ -43,6 +45,7 @@ export class TemplatesController {
   /**
    * Create or update template personalization
    */
+  @UseGuards(JwtAuthGuard)
   @Post('personalize')
   async personalizeTemplate(
     @Body()
@@ -74,6 +77,7 @@ export class TemplatesController {
   /**
    * Get template personalization
    */
+  @UseGuards(JwtAuthGuard)
   @Get('personalize/:hostnameId/:userId')
   async getPersonalization(
     @Param('hostnameId') hostnameId: number,
